@@ -25,7 +25,10 @@ const LABEL_NIVEL = {
 const StepTransitionWrapper = styled.div`
   transition: opacity 0.2s ease, transform 0.2s ease;
   opacity: ${props => (props.$leaving ? 0 : 1)};
-  transform: translateX(${props => (props.$leaving ? '-16px' : '0')});
+  /* "none" fora da animação: qualquer transform (mesmo translateX(0)) vira a
+     referência dos menus com position: fixed (react-select menuPosition="fixed"),
+     e o menu do select abria deslocado para o lado do campo. */
+  transform: ${props => (props.$leaving ? 'translateX(-16px)' : 'none')};
 `;
 function ajustarFimDeSemana(date) {
   const dia = date.getDay();
